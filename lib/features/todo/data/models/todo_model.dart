@@ -9,9 +9,9 @@ abstract class TodoModel with _$TodoModel {
   const factory TodoModel({
     required String id,
     required String title,
-    required String description,
+    String? description,
     required bool isCompleted,
-    required int dueDate,
+    int? dueDate,
     required int createdAt,
     required int updatedAt,
   }) = _TodoModel;
@@ -25,7 +25,7 @@ extension TodoModelX on TodoModel {
     title: title,
     description: description,
     isCompleted: isCompleted,
-    dueDate: DateTime.fromMillisecondsSinceEpoch(dueDate * 1000),
+    dueDate: dueDate != null && dueDate! > 0 ? DateTime.fromMillisecondsSinceEpoch(dueDate! * 1000) : null,
     createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt * 1000),
     updatedAt: DateTime.fromMillisecondsSinceEpoch(updatedAt * 1000),
   );
@@ -37,7 +37,7 @@ extension TodoEntityX on TodoEntity {
     title: title,
     description: description,
     isCompleted: isCompleted,
-    dueDate: dueDate.millisecondsSinceEpoch ~/ 1000,
+    dueDate: dueDate != null ? dueDate!.millisecondsSinceEpoch ~/ 1000 : 0,
     createdAt: createdAt.millisecondsSinceEpoch ~/ 1000,
     updatedAt: updatedAt.millisecondsSinceEpoch ~/ 1000,
   );

@@ -39,20 +39,20 @@ class TodoRemoteDataSourceImpl implements TodoRemoteDataSource {
   }
 
   @override
-  Future<TodoModel> createTodo({required String title, required String description, required DateTime dueDate}) async {
+  Future<TodoModel> createTodo({required String title, String? description, DateTime? dueDate}) async {
     try {
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
-      final response = await dio.post(
-        '/todo',
-        data: {
-          'title': title,
-          'description': description,
-          'isCompleted': false,
-          'dueDate': dueDate.millisecondsSinceEpoch ~/ 1000,
-          'createdAt': now,
-          'updatedAt': now,
-        },
-      );
+      final data = <String, dynamic>{
+        'title': title,
+        'isCompleted': false,
+        'dueDate': dueDate != null ? dueDate.millisecondsSinceEpoch ~/ 1000 : 0,
+        'createdAt': now,
+        'updatedAt': now,
+      };
+      if (description != null && description.isNotEmpty) {
+        data['description'] = description;
+      }
+      final response = await dio.post('/todo', data: data);
 
       return TodoModel.fromJson(response.data);
     } on DioException catch (e) {
@@ -71,14 +71,15 @@ class TodoRemoteDataSourceImpl implements TodoRemoteDataSource {
     String? description,
     bool? isCompleted,
     DateTime? dueDate,
+    bool updateDueDate = false,
   }) async {
     try {
       final data = <String, dynamic>{'updatedAt': DateTime.now().millisecondsSinceEpoch ~/ 1000};
       if (title != null) data['title'] = title;
       if (description != null) data['description'] = description;
       if (isCompleted != null) data['isCompleted'] = isCompleted;
-      if (dueDate != null) {
-        data['dueDate'] = dueDate.millisecondsSinceEpoch ~/ 1000;
+      if (updateDueDate) {
+        data['dueDate'] = dueDate != null ? dueDate.millisecondsSinceEpoch ~/ 1000 : 0;
       }
 
       final response = await dio.put('/todo/$id', data: data);

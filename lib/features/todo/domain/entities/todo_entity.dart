@@ -7,9 +7,9 @@ abstract class TodoEntity with _$TodoEntity {
   const factory TodoEntity({
     required String id,
     required String title,
-    required String description,
+    String? description,
     required bool isCompleted,
-    required DateTime dueDate,
+    DateTime? dueDate,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _TodoEntity;

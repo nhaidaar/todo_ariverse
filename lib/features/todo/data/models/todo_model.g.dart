@@ -9,9 +9,9 @@ part of 'todo_model.dart';
 _TodoModel _$TodoModelFromJson(Map<String, dynamic> json) => _TodoModel(
   id: json['id'] as String,
   title: json['title'] as String,
-  description: json['description'] as String,
+  description: json['description'] as String?,
   isCompleted: json['isCompleted'] as bool,
-  dueDate: (json['dueDate'] as num).toInt(),
+  dueDate: (json['dueDate'] as num?)?.toInt(),
   createdAt: (json['createdAt'] as num).toInt(),
   updatedAt: (json['updatedAt'] as num).toInt(),
 );

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/theme/app_theme.dart';
+import 'features/todo/presentation/pages/todo_list_page.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -13,7 +15,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Todo Ariverse',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.lightBlueAccent), useMaterial3: true),
+      theme: AppTheme.lightTheme,
+      home: const TodoListPage(),
     );
   }
 }

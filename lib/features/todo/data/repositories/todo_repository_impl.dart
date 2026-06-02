@@ -20,7 +20,7 @@ class TodoRepositoryImpl implements TodoRepository {
   }
 
   @override
-  Future<TodoEntity> createTodo({required String title, required String description, required DateTime dueDate}) async {
+  Future<TodoEntity> createTodo({required String title, String? description, DateTime? dueDate}) async {
     final model = await remoteDataSource.createTodo(title: title, description: description, dueDate: dueDate);
     return model.toEntity();
   }
@@ -32,6 +32,7 @@ class TodoRepositoryImpl implements TodoRepository {
     String? description,
     bool? isCompleted,
     DateTime? dueDate,
+    bool updateDueDate = false,
   }) async {
     final model = await remoteDataSource.updateTodo(
       id,
@@ -39,6 +40,7 @@ class TodoRepositoryImpl implements TodoRepository {
       description: description,
       isCompleted: isCompleted,
       dueDate: dueDate,
+      updateDueDate: updateDueDate,
     );
     return model.toEntity();
   }
